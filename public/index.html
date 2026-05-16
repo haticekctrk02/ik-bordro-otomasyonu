@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IK Bordro Sistemi</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.APP_CONFIG = {
+      apiBase: window.location.origin
+    };
+  </script>
+</head>
+<body>
+
+<!-- LOGIN EKRANI -->
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <h2>IK Bordro Sistemi</h2>
+
+    <form id="loginForm" class="form-grid single-column">
+      <input id="username" placeholder="Kullanıcı adı" required>
+      <input id="password" type="password" placeholder="Şifre" required>
+      <button type="submit" class="primary-btn">Giriş Yap</button>
+    </form>
+
+    <p id="loginMessage" class="message-text"></p>
+  </div>
+</div>
+
+<!-- UYGULAMA -->
+<div id="app-screen" class="layout hidden">
+
+  <aside class="sidebar">
+    <h2>IK Panel</h2>
+
+    <button id="dashboardBtn" onclick="showSection('dashboard')">Dashboard</button>
+    <button id="personelBtn" onclick="showSection('personel')">Personel</button>
+    <button id="departmanBtn" onclick="showSection('departman')">Departman</button>
+    <button id="pozisyonBtn" onclick="showSection('pozisyon')">Pozisyon</button>
+    <button id="izinBtn" onclick="showSection('izin')">İzin</button>
+    <button id="izinOnayBtn" onclick="showSection('izin-onay')">İzin Onay</button>
+    <button id="puantajBtn" onclick="showSection('puantaj')">Puantaj</button>
+    <button id="bordroBtn" onclick="showSection('bordro')">Bordro</button>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <strong id="currentUsername"></strong>
+        <span id="currentUserRole"></span>
+      </div>
+
+      <button id="logoutBtn" class="danger-btn">Çıkış</button>
+    </div>
+
+    <!-- SECTIONS -->
+    <section id="dashboard" class="section">
+      <h1>Dashboard</h1>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Personel</h3>
+          <p id="statPersonel">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Bordro</h3>
+          <p id="statBordro">0</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>İzin</h3>
+          <p id="statIzin">0</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="personel" class="section hidden">
+      <h1>Personel</h1>
+      <form id="personelForm" class="form-grid">
+        <input id="sicil_no" placeholder="Sicil No" required>
+        <input id="tc_kimlik_no" placeholder="TC Kimlik No" required>
+        <input id="ad" placeholder="Ad" required>
+        <input id="soyad" placeholder="Soyad" required>
+        <input id="telefon" placeholder="Telefon">
+        <input id="eposta" placeholder="E-Posta">
+        <input id="adres" placeholder="Adres">
+        <select id="departman_id" required></select>
+        <select id="pozisyon_id" required></select>
+        <input id="ise_giris_tarihi" type="date" required>
+        <input id="brut_maas" type="number" placeholder="Brüt Maaş" required>
+        <button type="submit" class="primary-btn">Personel Ekle</button>
+      </form>
+      <p id="personelMessage" class="message-text"></p>
+
+      <h3 style="margin-top:16px;">Personel Listesi</h3>
+      <ul id="personelList"></ul>
+
+      <h3 style="margin-top:16px;">Görev Geçmişi</h3>
+      <form id="personelHistoryForm" class="form-grid single-column">
+        <select id="gecmis_personel_id"></select>
+        <button type="submit" class="primary-btn">Görev Geçmişi Getir</button>
+      </form>
+      <ul id="personelHistoryList"></ul>
+    </section>
+
+    <section id="departman" class="section hidden">
+      <h1>Departman Yönetimi</h1>
+      <form id="departmanForm" class="form-grid single-column">
+        <input id="departman_adi" placeholder="Departman adı" required>
+        <button type="submit" class="primary-btn">Departman Ekle</button>
+      </form>
+      <p id="departmanMessage" class="message-text"></p>
+      <h3 style="margin-top:16px;">Departmanlar</h3>
+      <ul id="departmanList" class="management-list"></ul>
+    </section>
+
+    <section id="pozisyon" class="section hidden">
+      <h1>Pozisyon Yönetimi</h1>
+      <form id="pozisyonForm" class="form-grid single-column">
+        <input id="pozisyon_adi" placeholder="Pozisyon adı" required>
+        <button type="submit" class="primary-btn">Pozisyon Ekle</button>
+      </form>
+      <p id="pozisyonMessage" class="message-text"></p>
+      <h3 style="margin-top:16px;">Pozisyonlar</h3>
+      <ul id="pozisyonList" class="management-list"></ul>
+    </section>
+
+    <section id="izin" class="section hidden">
+      <h1>İzin</h1>
+      <form id="izinForm" class="form-grid">
+        <select id="izin_personel_id"></select>
+        <select id="izin_turu_id" required>
+          <option value="1">Yıllık İzin</option>
+          <option value="2">Mazeret</option>
+          <option value="3">Rapor</option>
+          <option value="4">Ücretsiz</option>
+        </select>
+        <input id="baslangic_tarihi" type="date" required>
+        <input id="bitis_tarihi" type="date" required>
+        <input id="gun_sayisi" type="number" placeholder="Gün Sayısı" required>
+        <button type="submit" class="primary-btn">İzin Talebi Oluştur</button>
+      </form>
+
+      <h3 style="margin-top:16px;">İzin Bakiyesi</h3>
+      <form id="izinBakiyeForm" class="form-grid">
+        <select id="bakiye_personel_id"></select>
+        <input id="bakiye_yil" type="number" placeholder="Yıl" value="2026" required>
+        <button type="submit" class="primary-btn">Bakiye Sorgula</button>
+      </form>
+      <p id="izinBakiyeResult" class="message-text"></p>
+    </section>
+
+    <section id="izin-onay" class="section hidden">
+      <h1>İzin Onay</h1>
+      <p class="message-text">Bekleyen izin taleplerini buradan onaylayabilir veya reddedebilirsiniz.</p>
+      <ul id="izinOnayList"></ul>
+    </section>
+
+    <section id="puantaj" class="section hidden">
+      <h1>Puantaj</h1>
+      <form id="puantajForm" class="form-grid">
+        <select id="p_personel_id"></select>
+        <input id="yil" type="number" placeholder="Yıl" value="2026" required>
+        <input id="ay" type="number" placeholder="Ay" min="1" max="12" required>
+        <input id="mesai" type="number" step="0.5" placeholder="Fazla Mesai Saat">
+        <input id="hafta_sonu" type="number" step="0.5" placeholder="Hafta Sonu Mesai Saat">
+        <input id="prim" type="number" step="0.01" placeholder="Prim Tutarı">
+        <button type="submit" class="primary-btn">Puantaj Kaydet</button>
+      </form>
+    </section>
+
+    <section id="bordro" class="section hidden">
+      <h1>Bordro</h1>
+      <form id="bordroForm" class="form-grid">
+        <select id="b_personel_id"></select>
+        <input id="b_yil" type="number" placeholder="Yıl" value="2026" required>
+        <input id="b_ay" type="number" placeholder="Ay" min="1" max="12" required>
+        <button type="submit" class="primary-btn">Bordro Hesapla</button>
+      </form>
+
+      <h3 style="margin-top:16px;">Bordro Kilitle</h3>
+      <form id="bordroLockForm" class="form-grid single-column">
+        <select id="lock_bordro_id" required></select>
+        <button type="submit" class="primary-btn">Bordroyu Kilitle</button>
+      </form>
+
+      <h3 style="margin-top:16px;">Bordro Düzelt (Yönetici)</h3>
+      <form id="bordroCorrectForm" class="form-grid">
+        <select id="correct_bordro_id" required></select>
+        <input id="correct_reason" placeholder="Düzeltme Nedeni" required>
+        <button type="submit" class="primary-btn">Yeni Versiyon Oluştur</button>
+      </form>
+
+      <h3 style="margin-top:16px;">Raporlar</h3>
+      <form id="aylikRaporForm" class="form-grid">
+        <input id="rapor_yil" type="number" placeholder="Yıl" value="2026" required>
+        <input id="rapor_ay" type="number" placeholder="Ay" min="1" max="12" required>
+        <button type="submit" class="primary-btn">Aylık Bordro Özet PDF</button>
+      </form>
+      <form id="sgkRaporForm" class="form-grid" style="margin-top:10px;">
+        <input id="sgk_yil" type="number" placeholder="Yıl" value="2026" required>
+        <button type="submit" class="primary-btn">Yıllık SGK Özet PDF</button>
+      </form>
+
+      <h3 style="margin-top:16px;">Bordrolar</h3>
+      <ul id="bordroList"></ul>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

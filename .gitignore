@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# env
+.env
+
+# database
+database.sqlite
+*.sqlite
+*.db
+
+# secrets
+jwt-secret.txt
+
+# logs
+logs/
+*.log
+npm-debug.log*
+
+# system
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+
+# coverage
+coverage/

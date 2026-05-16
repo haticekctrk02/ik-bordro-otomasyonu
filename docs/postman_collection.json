@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "IK Bordro Otomasyonu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "personelId", "value": "1" },
+    { "key": "izinId", "value": "1" },
+    { "key": "bordroId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kullanici_adi\": \"admin\",\n  \"sifre\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Personeller",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/personeller"
+      }
+    },
+    {
+      "name": "Personel Gorev Gecmisi",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/personeller/{{personelId}}/gorev-gecmisi"
+      }
+    },
+    {
+      "name": "Izin Talep Olustur",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/izinler",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"personel_id\": {{personelId}},\n  \"izin_turu_id\": 1,\n  \"baslangic_tarihi\": \"2026-04-20\",\n  \"bitis_tarihi\": \"2026-04-22\",\n  \"gun_sayisi\": 3\n}"
+        }
+      }
+    },
+    {
+      "name": "Izin Onayla",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/izinler/onayla/{{izinId}}"
+      }
+    },
+    {
+      "name": "Izin Bakiye",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/izinler/bakiye/{{personelId}}/2026"
+      }
+    },
+    {
+      "name": "Bordro Hesapla",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/bordrolar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"personel_id\": {{personelId}},\n  \"yil\": 2026,\n  \"ay\": 4\n}"
+        }
+      }
+    },
+    {
+      "name": "Bordro Kilitle",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/bordrolar/{{bordroId}}/lock"
+      }
+    },
+    {
+      "name": "Bordro Duzelt",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/bordrolar/{{bordroId}}/correct",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"duzeltme_nedeni\": \"Puantaj duzeltmesi\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Aylik Bordro Ozet PDF",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/bordrolar/rapor/aylik-ozet/pdf?yil=2026&ay=4"
+      }
+    },
+    {
+      "name": "Yillik SGK Ozet PDF",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/bordrolar/rapor/sgk-yillik/pdf?yil=2026"
+      }
+    }
+  ]
+}
